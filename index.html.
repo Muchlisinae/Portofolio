@@ -24,7 +24,7 @@
 <div class="editbar" aria-label="Pengaturan portofolio"><button id="editBtn" type="button">✏️ Edit Nama & Kontak</button><button id="saveBtn" class="secondary" type="button">Simpan Perubahan</button><button id="resetBtn" class="secondary" type="button">Reset</button></div>
 <script>
 const editFields=['name','email','phone','linkedin','footerName'];
-const defaults={name:'Nama Lengkap',email:'Email aktif',phone:'Nomor WhatsApp',linkedin:'LinkedIn / tautan profil',footerName:'Nama Lengkap'};
+const defaults={name:'Muchlisin',email:'lisinmuch53@gmail.com',phone:'081910708879',linkedin:'LinkedIn / tautan profil',footerName:'Nama Lengkap'};
 function loadProfile(){try{const data=JSON.parse(localStorage.getItem('portfolioProfile')||'{}');editFields.forEach(k=>{const el=document.querySelector('[data-edit="'+k+'"]');if(el)el.textContent=data[k]||defaults[k];});const email=document.querySelector('[data-edit="email"]')?.textContent;if(email&&email!=='Email aktif'&&email.includes('@'))document.getElementById('emailLink').href='mailto:'+email;}catch(e){}}
 function setEditing(on){editFields.forEach(k=>{const el=document.querySelector('[data-edit="'+k+'"]');if(el)el.contentEditable=on?'true':'false';});document.getElementById('editBtn').textContent=on?'Selesai Mengedit':'✏️ Edit Nama & Kontak';}
 document.getElementById('editBtn').addEventListener('click',()=>{const on=document.querySelector('[data-edit="name"]').contentEditable!=='true';setEditing(on);if(on)document.querySelector('[data-edit="name"]').focus();});
